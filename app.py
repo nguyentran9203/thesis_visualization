@@ -11,7 +11,12 @@ Run with:  streamlit run app.py
 from __future__ import annotations
 
 import io
+import sys
 from pathlib import Path
+
+# Ensure the directory containing this file is importable even when the
+# host (e.g. Posit Cloud) launches Streamlit from a different cwd.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import matplotlib.pyplot as plt
 import numpy as np

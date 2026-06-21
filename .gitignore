@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Trained artifacts (regenerate with `python train_meta_model.py`)
+models/*.joblib
+models/*.json
+models/training_corpus/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store

@@ -35,7 +35,7 @@ from clusterpick import ALGORITHMS as ALGO_NAMES
 from clusterpick.benchmark import score_ari
 from clusterpick.clusterers import run as run_algo
 from clusterpick.metafeatures import extract
-from clusterpick.train import MODELS_DIR, load as load_artifacts
+from clusterpick.train import MODELS_DIR, load as load_artifacts, train as train_artifacts
 
 # Random Forest accuracy by injected noise level (Table 4.3) — used for the
 # bottom "noise sensitivity" gauge.
@@ -71,9 +71,28 @@ st.markdown(
 )
 
 
+AUTO_TRAIN_PER_SHAPE = 20  # quick model used as a self-heal fallback
+
+
 @st.cache_resource
 def _load():
-    return load_artifacts(MODELS_DIR)
+    """Load trained artifacts; auto-train a small fallback if none are present.
+
+    The auto-train branch keeps the deploy working on hosts that can't run
+    setup commands (e.g. Streamlit Community Cloud) at the cost of a ~1 min
+    cold start on the first session. For a thesis-canonical model, run
+    `python train_meta_model.py --per-shape 100` and commit `models/`.
+    """
+    try:
+        return load_artifacts(MODELS_DIR)
+    except FileNotFoundError:
+        with st.spinner(
+            f"No trained model found — training a quick fallback ({AUTO_TRAIN_PER_SHAPE} "
+            f"datasets per shape, ~1 min). For better accuracy, run "
+            f"`python train_meta_model.py --per-shape 100` and commit `models/`."
+        ):
+            train_artifacts(per_shape=AUTO_TRAIN_PER_SHAPE, models_dir=MODELS_DIR)
+        return load_artifacts(MODELS_DIR)
 
 
 def _detect_shape_family(meta_row: dict) -> str:
@@ -158,19 +177,14 @@ with hdr_l:
     st.markdown("<span class='small-muted'>Meta-learning clustering algorithm selector</span>",
                 unsafe_allow_html=True)
 with hdr_r:
-    try:
-        classifiers, metadata, benchmark_df = _load()
-        st.markdown(
-            f"<div style='text-align:right'>"
-            f"<span class='chip'>Trained on {len(benchmark_df)} synthetic datasets</span>"
-            f"<span class='chip chip-alt'>{len(metadata['feature_names'])} meta-features</span>"
-            f"</div>",
-            unsafe_allow_html=True,
-        )
-        model_loaded = True
-    except FileNotFoundError as exc:
-        st.warning(str(exc))
-        st.stop()
+    classifiers, metadata, benchmark_df = _load()
+    st.markdown(
+        f"<div style='text-align:right'>"
+        f"<span class='chip'>Trained on {len(benchmark_df)} synthetic datasets</span>"
+        f"<span class='chip chip-alt'>{len(metadata['feature_names'])} meta-features</span>"
+        f"</div>",
+        unsafe_allow_html=True,
+    )
 
 
 st.markdown("---")

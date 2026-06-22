@@ -4,9 +4,11 @@ __pycache__/
 venv/
 .env
 
-# Trained artifacts (regenerate with `python train_meta_model.py`)
-models/*.joblib
-models/*.json
+# Trained artifacts are committed so cloud deploys (Streamlit Cloud, Posit
+# Cloud, …) can start without a build step. Regenerate them with
+# `python train_meta_model.py`.
+models/metafeatures_raw.csv
+models/specs.csv
 models/training_corpus/
 
 # Streamlit

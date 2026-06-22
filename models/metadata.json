@@ -1,0 +1,289 @@
+{
+  "feature_names": [
+    "attr_to_inst",
+    "cat_to_num",
+    "cor.mean",
+    "cor.sd",
+    "cov.mean",
+    "cov.sd",
+    "eigenvalues.mean",
+    "eigenvalues.sd",
+    "freq_class.mean",
+    "inst_to_attr",
+    "iq_range.mean",
+    "iq_range.sd",
+    "kurtosis.mean",
+    "kurtosis.sd",
+    "mad.mean",
+    "mad.sd",
+    "max.mean",
+    "max.sd",
+    "mean.mean",
+    "mean.sd",
+    "median.mean",
+    "median.sd",
+    "min.mean",
+    "min.sd",
+    "nr_attr",
+    "nr_bin",
+    "nr_cat",
+    "nr_class",
+    "nr_cor_attr",
+    "nr_inst",
+    "nr_norm",
+    "nr_num",
+    "nr_outliers",
+    "range.mean",
+    "range.sd",
+    "sd.mean",
+    "sd.sd",
+    "skewness.mean",
+    "skewness.sd",
+    "sparsity.mean",
+    "sparsity.sd",
+    "t_mean.mean",
+    "t_mean.sd",
+    "var.mean",
+    "var.sd",
+    "dist_mean",
+    "dist_std",
+    "dist_skew",
+    "dist_kurt"
+  ],
+  "algorithms": [
+    "KMeans",
+    "KMedoids",
+    "Agglomerative",
+    "DBSCAN",
+    "HDBSCAN"
+  ],
+  "classes": [
+    "Agglomerative",
+    "DBSCAN",
+    "HDBSCAN",
+    "KMeans"
+  ],
+  "per_shape": 100,
+  "label_distribution": {
+    "KMeans": 202,
+    "HDBSCAN": 139,
+    "Agglomerative": 103,
+    "DBSCAN": 56
+  },
+  "test_report": {
+    "RandomForest": {
+      "accuracy": 0.55,
+      "f1_macro": 0.4942279942279942
+    },
+    "GradientBoosting": {
+      "accuracy": 0.58,
+      "f1_macro": 0.5382456140350877
+    },
+    "SVM": {
+      "accuracy": 0.6,
+      "f1_macro": 0.5545020152402544
+    },
+    "KNN": {
+      "accuracy": 0.53,
+      "f1_macro": 0.439462864403529
+    }
+  },
+  "feature_importance_rf": [
+    {
+      "name": "median.sd",
+      "importance": 0.05662370182179708
+    },
+    {
+      "name": "dist_std",
+      "importance": 0.05114957143524878
+    },
+    {
+      "name": "range.mean",
+      "importance": 0.04867980559870998
+    },
+    {
+      "name": "dist_mean",
+      "importance": 0.04725105957036577
+    },
+    {
+      "name": "max.mean",
+      "importance": 0.04556011157282702
+    },
+    {
+      "name": "range.sd",
+      "importance": 0.03974277634777241
+    },
+    {
+      "name": "skewness.sd",
+      "importance": 0.03815881731114723
+    },
+    {
+      "name": "max.sd",
+      "importance": 0.03650262083935596
+    },
+    {
+      "name": "min.mean",
+      "importance": 0.0360388099614606
+    },
+    {
+      "name": "dist_skew",
+      "importance": 0.03566161643394941
+    },
+    {
+      "name": "min.sd",
+      "importance": 0.03480759188935628
+    },
+    {
+      "name": "eigenvalues.sd",
+      "importance": 0.034651772546002185
+    },
+    {
+      "name": "t_mean.sd",
+      "importance": 0.032159610066050746
+    },
+    {
+      "name": "kurtosis.mean",
+      "importance": 0.03193248025008748
+    },
+    {
+      "name": "nr_cor_attr",
+      "importance": 0.03159733206479062
+    },
+    {
+      "name": "nr_attr",
+      "importance": 0.024397164655163922
+    },
+    {
+      "name": "nr_num",
+      "importance": 0.0241241942172822
+    },
+    {
+      "name": "kurtosis.sd",
+      "importance": 0.023756256451916764
+    },
+    {
+      "name": "cor.mean",
+      "importance": 0.023107359329086027
+    },
+    {
+      "name": "cov.mean",
+      "importance": 0.023095970187707225
+    },
+    {
+      "name": "dist_kurt",
+      "importance": 0.02264685086514538
+    },
+    {
+      "name": "mad.mean",
+      "importance": 0.02171664819525425
+    },
+    {
+      "name": "attr_to_inst",
+      "importance": 0.021573678748096493
+    },
+    {
+      "name": "mad.sd",
+      "importance": 0.02135775939466608
+    },
+    {
+      "name": "skewness.mean",
+      "importance": 0.021003070307685633
+    },
+    {
+      "name": "iq_range.mean",
+      "importance": 0.020893067006319294
+    },
+    {
+      "name": "t_mean.mean",
+      "importance": 0.01924769154763073
+    },
+    {
+      "name": "inst_to_attr",
+      "importance": 0.01903495607451546
+    },
+    {
+      "name": "median.mean",
+      "importance": 0.018475100497468915
+    },
+    {
+      "name": "iq_range.sd",
+      "importance": 0.015771970829814973
+    },
+    {
+      "name": "nr_inst",
+      "importance": 0.014829493384194356
+    },
+    {
+      "name": "sd.mean",
+      "importance": 0.013118421793872261
+    },
+    {
+      "name": "eigenvalues.mean",
+      "importance": 0.01302409338924378
+    },
+    {
+      "name": "var.mean",
+      "importance": 0.012283918406006723
+    },
+    {
+      "name": "cor.sd",
+      "importance": 0.009022185345674463
+    },
+    {
+      "name": "cov.sd",
+      "importance": 0.008410986440918332
+    },
+    {
+      "name": "nr_outliers",
+      "importance": 0.007119556499292191
+    },
+    {
+      "name": "nr_norm",
+      "importance": 0.001471928724123009
+    },
+    {
+      "name": "cat_to_num",
+      "importance": 0.0
+    },
+    {
+      "name": "freq_class.mean",
+      "importance": 0.0
+    },
+    {
+      "name": "mean.mean",
+      "importance": 0.0
+    },
+    {
+      "name": "mean.sd",
+      "importance": 0.0
+    },
+    {
+      "name": "nr_bin",
+      "importance": 0.0
+    },
+    {
+      "name": "nr_cat",
+      "importance": 0.0
+    },
+    {
+      "name": "nr_class",
+      "importance": 0.0
+    },
+    {
+      "name": "sd.sd",
+      "importance": 0.0
+    },
+    {
+      "name": "sparsity.mean",
+      "importance": 0.0
+    },
+    {
+      "name": "sparsity.sd",
+      "importance": 0.0
+    },
+    {
+      "name": "var.sd",
+      "importance": 0.0
+    }
+  ]
+}

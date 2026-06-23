@@ -220,7 +220,7 @@ with left:
         }[n],
         index=0,
     )
-    run = st.button("Run prediction →", type="primary", width="stretch")
+    run = st.button("Run prediction →", type="primary", use_container_width=True)
 
 # ============================================================
 # Resolve the input data
@@ -334,7 +334,7 @@ with mid:
             .format({"ARI": "{:.2f}", "Silhouette": "{:.2f}", "Confidence": "{:.0%}"}, na_rep="—")
             .bar(subset=["Confidence"], color="#2663EB", vmin=0, vmax=1)
             .bar(subset=["ARI"], color="#18A34A", vmin=0, vmax=1),
-        width="stretch",
+        use_container_width=True,
         height=240,
     )
 
@@ -382,7 +382,7 @@ with right:
             fig, ax = plt.subplots(figsize=(6, 4))
             _scatter(ax, X2, info["labels"], title=name)
             fig.tight_layout()
-            st.pyplot(fig, width="stretch")
+            st.pyplot(fig)
 
             # Download labelled CSV
             out_df = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
@@ -394,7 +394,7 @@ with right:
                 buf.getvalue(),
                 file_name=f"clusterpick_{name}.csv",
                 mime="text/csv",
-                width="stretch",
+                use_container_width=True,
             )
 
     # Per-cluster metrics for the top-1 algorithm
@@ -453,7 +453,7 @@ with right:
         spine.set_color("#E2E6EC")
     ax.set_facecolor("white")
     fig.tight_layout()
-    st.pyplot(fig, width="stretch")
+    st.pyplot(fig)
 
 # ---------- Footer ----------
 st.markdown(
